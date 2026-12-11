@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cœur Lucide — Ce n’était pas de l’amour, c’était du contrôle | Ousmane Bah</title>
+  <meta name="description" content="Ebook PDF de 66 pages par Ousmane Bah : 12 chapitres en 4 étapes, exercices pratiques, démarche facultative de 21 jours et journal de réflexion de 30 jours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://js.chariowcdn.com/v1/widget.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F3EC',
+            beige: '#E9DCCD',
+            blush: '#E8C9CD',
+            burgundy: '#7A2945',
+            burgundyDeep: '#5E1E34',
+            cocoa: '#5A4542',
+            ink: '#382725',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8F3EC;
+      color: #5A4542;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .perspective-1200 { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 80ms linear;
+    }
+
+    /* Specular Shine Button Sweep */
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(110deg, transparent 15%, rgba(255,255,255,0.34) 50%, transparent 85%);
+      transform: translateX(-160%) skewX(-18deg);
+      transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .btn-shine:hover::after { transform: translateX(300%) skewX(-18deg); }
+
+    /* Levitating 3D Book Animations */
+    @keyframes bookFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-12deg) rotateX(4deg); }
+      50% { transform: translateY(-10px) rotateY(-4deg) rotateX(1deg); }
+    }
+    @keyframes glossSweep {
+      0%, 60% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      70% { opacity: 0.9; }
+      90%, 100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes petalDriftA {
+      0%, 100% { transform: translate(0, 0) rotate(-14deg); }
+      50% { transform: translate(12px, -10px) rotate(14deg); }
+    }
+    @keyframes petalDriftB {
+      0%, 100% { transform: translate(0, 0) rotate(16deg); }
+      50% { transform: translate(-10px, 12px) rotate(-12deg); }
+    }
+    @keyframes tiltBadge {
+      0%, 100% { transform: rotate(4deg) translateY(0px); }
+      50% { transform: rotate(-3deg) translateY(-3px); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 10px 22px -10px rgba(122,41,69,0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 14px 28px -8px rgba(122,41,69,0.78); }
+    }
+
+    .animate-book-float { animation: bookFloat 6.2s ease-in-out infinite; }
+    .animate-gloss { animation: glossSweep 6s ease-in-out infinite; }
+    .animate-petal-a { animation: petalDriftA 6.4s ease-in-out infinite; }
+    .animate-petal-b { animation: petalDriftB 7.2s ease-in-out infinite; }
+    .animate-tilt-badge { animation: tiltBadge 4.4s ease-in-out infinite; }
+    .step-medallion-active { animation: pulseRing 2.8s ease-in-out infinite; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1), transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-cocoa antialiased">
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-gradient-to-r from-[#7A2945] via-[#B45372] to-[#7A2945]"></div>
+
+  <!-- STICKY EDITORIAL NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-beige/80 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#accueil" class="flex items-center gap-3 shrink-0 group">
+        <svg aria-hidden="true" viewBox="0 0 48 44" fill="none" class="h-10 w-10 transition-transform duration-300 group-hover:scale-105">
+          <path d="M24 39.5C24 39.5 6 28.5 6 15.5C6 9.8 10.4 5.5 16 5.5C19.6 5.5 22.6 7.4 24 10.2C25.4 7.4 28.4 5.5 32 5.5C37.6 5.5 42 9.8 42 15.5C42 28.5 24 39.5 24 39.5Z" stroke="#7A2945" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#E8C9CD" fill-opacity="0.35"/>
+          <path d="M16 11C13.2 11 11 13.3 11 16.2" stroke="#7A2945" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-[0.1em] text-burgundy">CŒUR LUCIDE</span>
+          <span class="mt-0.5 font-serif italic text-[11px] sm:text-xs text-cocoa">Comprendre. Se retrouver. Avancer.</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-6 text-sm font-medium text-ink/85">
+        <a href="#accueil" class="whitespace-nowrap hover:text-burgundy transition-colors">Accueil</a>
+        <a href="#guide" class="whitespace-nowrap hover:text-burgundy transition-colors">Le Guide</a>
+        <a href="#apercu" class="whitespace-nowrap hover:text-burgundy transition-colors">Aperçu</a>
+        <a href="#journal" class="whitespace-nowrap hover:text-burgundy transition-colors">Journal</a>
+        <a href="#faq" class="whitespace-nowrap hover:text-burgundy transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#acheter" class="btn-shine hidden sm:inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gradient-to-r from-[#7A2945] to-[#5E1E34] px-5 py-2 text-xs sm:text-sm font-medium text-cream shadow-md whitespace-nowrap">
+          <span>Acheter maintenant</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige bg-cream text-burgundy">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden border-t border-beige bg-cream px-4 py-4 space-y-2">
+      <a href="#accueil" class="block py-2 text-sm font-medium text-ink">Accueil</a>
+      <a href="#guide" class="block py-2 text-sm font-medium text-ink">Le Guide</a>
+      <a href="#apercu" class="block py-2 text-sm font-medium text-ink">Aperçu</a>
+      <a href="#journal" class="block py-2 text-sm font-medium text-ink">Journal</a>
+      <a href="#faq" class="block py-2 text-sm font-medium text-ink">FAQ</a>
+      <a href="#acheter" class="mt-2 inline-flex w-full justify-center rounded-full bg-burgundy py-3 text-sm font-medium text-cream">Acheter maintenant</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- BAND 1: SILK-RIBBON EDITORIAL HERO + 3D BOOK ON PEDESTAL            -->
+    <!-- =================================================================== -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-br from-[#FBF7F2] via-[#F8ECE8] to-[#E8C9CD]/40 pt-8 sm:pt-12 lg:pt-14">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <img src="/src/assets/images/hero_editorial_portrait_1796565167748.jpg" alt="" class="h-full w-full object-cover object-[64%_22%] opacity-40 lg:opacity-90" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#FBF7F2] via-[#FBF7F2]/88 to-[#F8F3EC]/15 lg:via-[#FBF7F2]/78 lg:to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#F8F3EC] via-transparent to-[#F8F3EC]/40"></div>
+        <div class="hidden lg:block absolute -right-24 -top-24 h-[460px] w-[420px] rounded-full bg-gradient-to-bl from-[#7A2945]/55 via-[#7A2945]/18 to-transparent blur-2xl"></div>
+      </div>
+
+      <!-- Floating Petals -->
+      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" class="animate-petal-a pointer-events-none absolute top-14 left-[3%] z-10 h-10 w-10 opacity-85">
+        <path d="M25 4C14 11 10 25 18 37C22 43 29 44 33 40C41 31 38 14 25 4Z" fill="#E8C9CD" fill-opacity="0.9"/>
+      </svg>
+      <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" class="animate-petal-b pointer-events-none hidden sm:block absolute bottom-24 right-[4%] z-10 h-10 w-10 opacity-90">
+        <path d="M25 4C14 11 10 25 18 37C22 43 29 44 33 40C41 31 38 14 25 4Z" fill="#7A2945" fill-opacity="0.88"/>
+      </svg>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6 pb-6">
+          <div class="lg:col-span-6 text-left">
+            <h1 class="font-serif italic text-[clamp(2rem,3.9vw,3.35rem)] font-semibold leading-[1.13] tracking-tight text-burgundy drop-shadow-[0_1px_0_rgba(248,243,236,0.9)]">
+              Et si tu avais tellement essayé de comprendre l’autre que tu avais fini par ne plus t’écouter toi-même ?
+            </h1>
+            <p class="mt-5 max-w-lg font-serif italic text-lg sm:text-xl leading-relaxed text-ink">
+              Un guide pour comprendre, retrouver tes repères et avancer à ton rythme.
+            </p>
+            <p class="mt-2.5 text-xs sm:text-sm font-medium tracking-[0.06em] text-cocoa">
+              Ebook PDF 66 pages · 12 chapitres · Journal de 30 jours · Par Ousmane Bah
+            </p>
+
+            <div class="mt-7 flex flex-col items-start gap-4">
+              <div class="flex flex-wrap items-center gap-3.5">
+                <a href="#etapes" class="btn-shine inline-flex min-h-[50px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#7A2945] to-[#5E1E34] px-8 py-3.5 text-sm sm:text-base font-medium text-cream shadow-[0_14px_30px_-10px_rgba(122,41,69,0.55)] whitespace-nowrap">
+                  <span>Découvrir le guide</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a href="#apercu" class="inline-flex min-h-[50px] items-center rounded-full border border-burgundy/30 bg-cream/90 px-6 py-3 text-sm font-medium text-burgundy hover:bg-blush/45 transition-colors whitespace-nowrap">
+                  Feuilleter des extraits
+                </a>
+              </div>
+
+              <!-- Heart Filigree Flourish -->
+              <svg aria-hidden="true" width="210" height="28" viewBox="0 0 210 28" fill="none" class="ml-3 text-burgundy">
+                <path d="M6 16C28 16 42 6 60 14C74 20 84 18 93 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M204 16C182 16 168 6 150 14C136 20 126 18 117 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M105 23C105 23 96 17 96 11C96 8 98.3 6 101 6C102.9 6 104.3 7.1 105 8.5C105.7 7.1 107.1 6 109 6C111.7 6 114 8 114 11C114 17 105 23 105 23Z" stroke="currentColor" stroke-width="1.5" fill="#E8C9CD" fill-opacity="0.45"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3D Ebook Mockup on Champagne Pedestal -->
+          <div class="lg:col-span-6 flex flex-col items-center lg:items-end lg:pr-4">
+            <div class="relative flex flex-col items-center select-none pt-3 pb-4">
+              <div id="book-3d-wrap" class="perspective-1200 relative z-10 w-[235px] sm:w-[275px] aspect-[10/14.4] cursor-grab active:cursor-grabbing">
+                <div id="book-3d-body" class="animate-book-float preserve-3d relative h-full w-full transition-transform duration-200">
+                  <!-- Book Spine -->
+                  <div class="absolute top-[2px] bottom-[2px] -left-[22px] w-[24px] origin-right rounded-l-sm bg-gradient-to-r from-[#521A2D] via-[#7A2945] to-[#652038] shadow-inner" style="transform: rotateY(-76deg)">
+                    <span class="flex h-full items-center justify-center text-[9px] font-medium tracking-[0.22em] text-cream/85 uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg)">Cœur Lucide · Ousmane Bah</span>
+                  </div>
+                  <!-- Book Pages Block -->
+                  <div class="absolute top-[6px] bottom-[6px] -right-[14px] w-[16px] origin-left rounded-r-sm border-y border-r border-[#D6C5B3] bg-[#F7F1E7]" style="transform: rotateY(72deg); background-image: repeating-linear-gradient(to right, #EFE7DA 0px, #EFE7DA 1px, #FAF5ED 1px, #FAF5ED 3px)"></div>
+                  <!-- Front Cover -->
+                  <div class="relative h-full w-full overflow-hidden rounded-r-xl rounded-l-[4px] border border-beige bg-[#FAF5EE] shadow-[0_28px_46px_-18px_rgba(90,69,66,0.52)]">
+                    <img id="hero-book-cover-img" alt="Couverture de Ce n'était pas de l'amour, c'était du contrôle" class="hidden h-full w-full object-cover" />
+                    <div id="hero-book-cover-fallback" class="flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#FBF7F2] via-[#F5E1DA] to-[#7A2945] p-6 text-center">
+                      <div>
+                        <p class="font-serif italic text-3xl font-semibold text-burgundy">Cœur Lucide</p>
+                        <p class="mt-2 text-xs font-semibold text-ink leading-snug">Ce n’était pas de l’amour,<br/>c’était du contrôle</p>
+                      </div>
+                      <img src="/src/assets/images/reflection_sunset_scene_1796565167774.jpg" alt="" class="mx-auto h-32 w-full rounded-xl object-cover shadow-md border border-cream/60" />
+                      <p class="font-serif text-sm font-medium text-cream tracking-wide">Ousmane Bah</p>
+                    </div>
+                    <div aria-hidden="true" class="animate-gloss pointer-events-none absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Champagne Pedestal -->
+              <div aria-hidden="true" class="relative -mt-3 flex flex-col items-center">
+                <div class="h-5 w-[240px] sm:w-[275px] rounded-[50%] bg-gradient-to-r from-[#DFC5B4] via-[#F7EBE2] to-[#CFAF9D] border border-white/60 shadow-[0_14px_26px_-10px_rgba(90,69,66,0.42)]"></div>
+                <div class="h-3.5 w-[240px] sm:w-[275px] -mt-2 rounded-b-[50%] bg-gradient-to-r from-[#C8A794] via-[#EBD6C9] to-[#B6927E] shadow-md"></div>
+              </div>
+              <p class="mt-2 text-xs font-medium tracking-[0.06em] text-cocoa">Édition PDF 66 pages · Inclinaison interactive</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Silk Wave Divider -->
+      <div aria-hidden="true" class="relative z-10 -mt-2 w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block h-10 sm:h-16 w-full">
+          <path d="M0,45 C240,95 480,5 720,45 C960,85 1200,15 1440,50 L1440,90 L0,90 Z" fill="#F8F3EC"/>
+          <path d="M0,58 C320,12 580,82 900,38 C1140,8 1320,58 1440,42" fill="none" stroke="#7A2945" stroke-opacity="0.18" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAND 2: SUNSET IDENTIFICATION + 4 INTERACTIVE CIRCULAR STEPS         -->
+    <!-- =================================================================== -->
+    <section id="etapes" class="relative bg-gradient-to-b from-[#F8F3EC] via-[#F5E9E0]/75 to-[#F8F3EC] py-10 sm:py-14">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch">
+          <!-- Left: Blended Sunset Photo + Blush Checkmark Situations -->
+          <div id="identification" class="reveal lg:col-span-6 overflow-hidden rounded-[28px] border border-beige bg-gradient-to-r from-[#F9E7EA] via-[#F7DDE1] to-[#F3D2D8] shadow-[0_22px_48px_-24px_rgba(122,41,69,0.22)] grid grid-cols-1 sm:grid-cols-12">
+            <div class="relative h-52 sm:h-auto sm:col-span-5 overflow-hidden">
+              <img src="/src/assets/images/reflection_sunset_scene_1796565167774.jpg" alt="Femme assise face au soleil couchant" class="h-full w-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent via-[#F7DDE1]/25 to-[#F7DDE1]"></div>
+            </div>
+
+            <div class="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-center">
+              <h2 class="font-serif italic text-xl sm:text-2xl font-semibold text-ink">Vous vous reconnaissez peut-être…</h2>
+              <div id="situations-list" class="mt-4 space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Right: Le guide en 4 étapes -->
+          <div class="reveal lg:col-span-6 rounded-[28px] border border-beige bg-[#FBF7F2] p-6 sm:p-7 shadow-[0_22px_48px_-24px_rgba(90,69,66,0.2)] flex flex-col justify-between">
+            <div class="text-center">
+              <h2 class="font-serif italic text-2xl sm:text-[1.75rem] font-semibold text-ink">Le guide en 4 étapes</h2>
+              <p class="mt-1 text-xs text-cocoa">Clique sur une étape pour explorer ses chapitres et son exercice</p>
+            </div>
+
+            <div id="steps-medallions" class="my-5 flex flex-wrap sm:flex-nowrap items-start justify-center gap-3 sm:gap-1"></div>
+
+            <div id="step-detail-box" class="rounded-2xl border border-beige bg-cream p-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAND 3: BENTO ROW (EBOOK CONTENTS · 5-PAGE FANNED PDF · SPIRAL PAD) -->
+    <!-- =================================================================== -->
+    <section id="guide" class="relative bg-cream py-8 sm:py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch">
+          <!-- Card 1: Ce que contient votre ebook -->
+          <div class="reveal lg:col-span-4 rounded-[28px] border border-beige bg-[#FBF7F2] p-6 sm:p-7 shadow-[0_22px_48px_-24px_rgba(90,69,66,0.2)] flex flex-col justify-between">
+            <div>
+              <h2 class="font-serif italic text-2xl font-semibold text-ink">Ce que contient votre ebook</h2>
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">📖</span>
+                  <div><p class="text-xs font-semibold text-ink">66 pages de lecture et de réflexion</p><p class="text-[11px] text-cocoa/85">Format PDF fluide sur mobile</p></div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">📅</span>
+                  <div><p class="text-xs font-semibold text-ink">Une démarche facultative de 21 jours</p><p class="text-[11px] text-cocoa/85">Chapitre 5 · Adaptable</p></div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">📑</span>
+                  <div><p class="text-xs font-semibold text-ink">12 chapitres structurants</p><p class="text-[11px] text-cocoa/85">Répartis en 4 étapes</p></div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">📓</span>
+                  <div><p class="text-xs font-semibold text-ink">Un journal de réflexion de 30 jours</p><p class="text-[11px] text-cocoa/85">Pages 34 à 64 · Sans pression</p></div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">✍️</span>
+                  <div><p class="text-xs font-semibold text-ink">Des exercices de réflexion</p><p class="text-[11px] text-cocoa/85">12 fiches pratiques</p></div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">🛡️</span>
+                  <div><p class="text-xs font-semibold text-ink">Des formulations pratiques pour tes limites</p><p class="text-[11px] text-cocoa/85">Phrases courtes et neutres</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-beige flex items-center justify-between gap-2">
+              <span class="text-xs text-cocoa">Sommaire authentique complet</span>
+              <button id="open-chapters-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-burgundy hover:underline underline-offset-4">
+                Voir les 12 chapitres →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Aperçu du guide — 5-Page Fanned Real PDF Spread -->
+          <div id="apercu" class="reveal lg:col-span-5 rounded-[28px] border border-beige bg-gradient-to-b from-[#FBF7F2] to-[#F5E7E2]/65 p-6 sm:p-7 shadow-[0_22px_48px_-24px_rgba(90,69,66,0.22)] flex flex-col justify-between">
+            <div class="text-center">
+              <h2 class="font-serif italic text-2xl font-semibold text-ink">Aperçu du guide</h2>
+              <p id="preview-subtitle" class="mt-1 text-xs sm:text-sm text-cocoa">Découvrez de véritables extraits</p>
+            </div>
+
+            <div class="relative my-4 flex items-center justify-center min-h-[215px]">
+              <button id="fan-prev" type="button" aria-label="Page précédente" class="relative z-30 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream shadow-md hover:bg-burgundyDeep">‹</button>
+              <div id="fanned-stage" class="relative mx-2 flex-1 h-[215px] flex items-center justify-center perspective-1200"></div>
+              <button id="fan-next" type="button" aria-label="Page suivante" class="relative z-30 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream shadow-md hover:bg-burgundyDeep">›</button>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <div id="fan-dots" class="flex items-center gap-1.5"></div>
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="open-zoom-btn" type="button" class="text-xs font-semibold text-burgundy hover:underline underline-offset-4">Agrandir cette page →</button>
+                <label id="manual-pdf-label" class="hidden cursor-pointer text-[11px] font-medium text-burgundy underline underline-offset-4">
+                  Charger le PDF localement
+                  <input id="manual-pdf-input" type="file" accept="application/pdf" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Journal de réflexion 30 jours — Tactile Pink/Cream Spiral Notepad -->
+          <div id="journal" class="reveal lg:col-span-3 relative pt-3 flex flex-col">
+            <div aria-hidden="true" class="pointer-events-none absolute top-0 inset-x-5 z-20 flex justify-around">
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+              <span class="h-5 w-2.5 rounded-full border border-cocoa/45 bg-gradient-to-b from-white via-[#F0E5DA] to-[#B79E8E]"></span>
+            </div>
+
+            <div class="relative flex-1 overflow-hidden rounded-[26px] border border-[#E5BAC2] bg-gradient-to-br from-[#FBEAEC] via-[#F7D7DC] to-[#F1C4CB] px-6 pt-9 pb-6 shadow-[0_24px_44px_-20px_rgba(122,41,69,0.28)] flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="font-serif italic text-[1.6rem] font-semibold leading-tight text-ink">
+                    Journal de réflexion
+                    <span class="block text-burgundy">30 jours</span>
+                  </h2>
+                  <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-cocoa">
+                    Un compagnon bienveillant pour avancer pas à pas, sans pression ni jugement.
+                  </p>
+                </div>
+
+                <div class="animate-tilt-badge shrink-0 w-16 rounded-xl border border-beige bg-white shadow-md overflow-hidden">
+                  <div class="h-3.5 bg-gradient-to-r from-[#7A2945] to-[#5E1E34] flex items-center justify-around px-2">
+                    <span class="h-1 w-1 rounded-full bg-cream"></span>
+                    <span class="h-1 w-1 rounded-full bg-cream"></span>
+                  </div>
+                  <div class="py-2 text-center font-serif text-2xl font-bold text-ink leading-none">30</div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <p class="mb-3 text-[11px] italic text-cocoa">Pages 34 à 64 · 4 phases progressives</p>
+                <button id="open-journal-btn" type="button" class="btn-shine inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7A2945] to-[#5E1E34] px-5 py-2.5 text-xs sm:text-sm font-medium text-cream shadow-md">
+                  <span>Commencer mon parcours</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- BAND 4: AUDIENCE · REAL AUTHOR PORTRAIT · PAYHIP & CHARIOW SPLIT    -->
+    <!-- =================================================================== -->
+    <section class="relative bg-cream py-8 sm:py-12">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch">
+          <!-- Card 1: À qui s'adresse ce guide ? -->
+          <div id="pour-qui" class="reveal lg:col-span-4 rounded-[28px] border border-blush bg-gradient-to-br from-[#FBF5F6] via-[#F7E5E8] to-[#F3D7DC] p-6 sm:p-7 shadow-[0_22px_48px_-24px_rgba(122,41,69,0.2)] flex flex-col justify-between">
+            <div>
+              <h2 class="font-serif italic text-2xl font-semibold text-ink">À qui s’adresse ce guide ?</h2>
+              <ul class="mt-4 space-y-3 text-xs sm:text-sm leading-relaxed text-ink">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream text-[11px]">✓</span>
+                  <span>À toute personne qui souhaite mieux comprendre une relation difficile, retrouver ses repères et avancer à son rythme.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream text-[11px]">✓</span>
+                  <span>À celles et ceux qui veulent poser des limites simples sans devoir convaincre ni se justifier.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream text-[11px]">✓</span>
+                  <span>Ce guide d’information ne pose aucun diagnostic et ne remplace pas un suivi médical, psychologique ou juridique.</span>
+                </li>
+              </ul>
+            </div>
+            <svg aria-hidden="true" width="210" height="28" viewBox="0 0 210 28" fill="none" class="mx-auto mt-5 text-burgundy">
+              <path d="M6 16C28 16 42 6 60 14C74 20 84 18 93 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M204 16C182 16 168 6 150 14C136 20 126 18 117 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M105 23C105 23 96 17 96 11C96 8 98.3 6 101 6C102.9 6 104.3 7.1 105 8.5C105.7 7.1 107.1 6 109 6C111.7 6 114 8 114 11C114 17 105 23 105 23Z" stroke="currentColor" stroke-width="1.5" fill="#E8C9CD" fill-opacity="0.45"/>
+            </svg>
+          </div>
+
+          <!-- Card 2: À propos de l'auteur — Ousmane Bah -->
+          <div id="auteur" class="reveal lg:col-span-4 overflow-hidden rounded-[28px] border border-beige bg-gradient-to-br from-[#F7EFE6] via-[#F4E3DE] to-[#EACBCF]/70 shadow-[0_22px_48px_-24px_rgba(90,69,66,0.24)] grid grid-cols-1 sm:grid-cols-12">
+            <div class="relative h-56 sm:h-auto sm:col-span-5 overflow-hidden bg-beige">
+              <img src="/src/assets/images/author_ousmane_real_pro_1796579571738.jpg" alt="Portrait professionnel d'Ousmane Bah, auteur de Cœur Lucide" class="h-full w-full object-cover object-top" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent via-transparent to-[#F4E3DE]/40"></div>
+            </div>
+            <div class="sm:col-span-7 p-6 flex flex-col justify-between">
+              <div>
+                <p class="font-serif italic text-sm font-medium text-burgundy">À propos de l’auteur</p>
+                <h2 class="mt-0.5 font-serif text-2xl font-semibold text-ink">Ousmane Bah</h2>
+                <p class="mt-3 text-xs sm:text-sm leading-relaxed text-cocoa">
+                  Ousmane Bah est auteur et créateur de contenu francophone. Avec <strong class="font-semibold text-ink">Cœur Lucide</strong>, il propose un espace de réflexion, de compréhension et de reconstruction personnelle.
+                </p>
+              </div>
+              <div class="mt-5">
+                <button id="open-author-btn" type="button" class="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-gradient-to-r from-[#7A2945] to-[#5E1E34] px-5 py-2 text-xs sm:text-sm font-medium text-cream shadow-sm">
+                  <span>En savoir plus</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Prêt(e) à passer à l'action ? — Split Payhip & Chariow Widget -->
+          <div id="acheter" class="reveal lg:col-span-4 rounded-[28px] border border-beige bg-[#FBF7F2] p-6 shadow-[0_22px_48px_-24px_rgba(122,41,69,0.22)] flex flex-col justify-between">
+            <h2 class="text-center font-serif italic text-2xl font-semibold text-ink">Prêt(e) à passer à l’action ?</h2>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-4 items-stretch relative">
+              <div aria-hidden="true" class="hidden sm:block absolute left-1/2 top-2 bottom-2 w-px bg-beige"></div>
+
+              <!-- Parcours International (Payhip) -->
+              <div class="flex flex-col items-center justify-between text-center sm:pr-2">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blush/45 text-burgundy">🌍</span>
+                  <p class="mt-2 font-serif text-sm font-semibold text-ink">Parcours International</p>
+                  <p class="mt-0.5 text-[11px] text-cocoa">Carte · PayPal</p>
+                </div>
+                <div class="mt-4 w-full">
+                  <a href="https://payhip.com/b/T49fj" target="_blank" rel="noopener noreferrer" class="btn-shine inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#7A2945] to-[#5E1E34] px-3.5 py-2 text-xs font-medium text-cream shadow-md">
+                    <span>Acheter avec Payhip</span>
+                  </a>
+                  <p class="mt-2 text-[10px] text-cocoa/80">Redirection vers payhip.com/b/T49fj</p>
+                </div>
+              </div>
+
+              <!-- Parcours Afrique (Official Chariow Widget) -->
+              <div class="flex flex-col items-center justify-between text-center sm:pl-2 border-t sm:border-t-0 border-beige pt-4 sm:pt-0">
+                <div class="flex flex-col items-center">
+                  <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-beige/65 text-burgundy">
+                    <svg aria-hidden="true" viewBox="0 0 36 40" fill="none" class="h-6 w-6">
+                      <path d="M14 4L21 4L26 9L25 14L31 19L27 27L22 36L17 34L15 24L9 20L6 14L10 7L14 4Z" fill="#7A2945" fill-opacity="0.88"/>
+                    </svg>
+                  </span>
+                  <p class="mt-2 font-serif text-sm font-semibold text-ink">Parcours Afrique</p>
+                  <p class="mt-0.5 text-[11px] text-cocoa">Mobile Money · Carte</p>
+                </div>
+                <div class="mt-4 w-full flex flex-col items-center">
+                  <div class="flex min-h-[44px] w-full items-center justify-center">
+                    <div
+                      id="chariow-widget"
+                      data-product-id="prd_8yxkdwvf"
+                      data-store-domain="rfikcmwb.mychariow.shop"
+                      data-style="tap"
+                      data-border-style="rounded"
+                      data-cta-width="xs"
+                      data-cta-animation="pulse_glow"
+                      data-locale="en"
+                      data-primary-color="#FFCC00"
+                      data-background-color="#FFFFFF"
+                      data-custom-cta-text="Télécharger maintenant"
+                    ></div>
+                  </div>
+                  <p class="mt-2 text-[10px] text-cocoa/80">Paiement via Chariow</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 pt-3 border-t border-beige text-center text-[11px] text-cocoa">
+              Même guide PDF de 66 pages · 12 chapitres · Journal de 30 jours
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- BAND 5: FAQ ACCORDION + PANORAMIC SUNSET QUOTE FOOTER               -->
+  <!-- =================================================================== -->
+  <footer id="faq" class="relative overflow-hidden bg-gradient-to-b from-[#F8F3EC] via-[#F2DDD4] to-[#E6BCC2]">
+    <div aria-hidden="true" class="relative z-10 -mb-1 w-full overflow-hidden leading-none rotate-180">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="block h-10 sm:h-16 w-full">
+        <path d="M0,45 C240,95 480,5 720,45 C960,85 1200,15 1440,50 L1440,90 L0,90 Z" fill="#F8F3EC"/>
+      </svg>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <img src="/src/assets/images/reflection_sunset_scene_1796565167774.jpg" alt="" class="h-full w-full object-cover object-[center_72%] opacity-38" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#F8F3EC]/92 via-[#F6E2DF]/78 to-[#D89FA8]/62"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-12 sm:pt-8 sm:pb-14">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+        <!-- Left: FAQ Accordion -->
+        <div class="reveal lg:col-span-5">
+          <h2 class="font-serif italic text-2xl sm:text-[1.75rem] font-semibold text-ink">Questions fréquentes</h2>
+          <div id="faq-list" class="mt-4 space-y-2.5"></div>
+        </div>
+
+        <!-- Center: Brand Crest & Legal Triggers -->
+        <div class="reveal lg:col-span-3 flex flex-col items-center text-center">
+          <svg aria-hidden="true" viewBox="0 0 48 44" fill="none" class="h-12 w-12">
+            <path d="M24 39.5C24 39.5 6 28.5 6 15.5C6 9.8 10.4 5.5 16 5.5C19.6 5.5 22.6 7.4 24 10.2C25.4 7.4 28.4 5.5 32 5.5C37.6 5.5 42 9.8 42 15.5C42 28.5 24 39.5 24 39.5Z" stroke="#7A2945" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#E8C9CD" fill-opacity="0.35"/>
+            <path d="M16 11C13.2 11 11 13.3 11 16.2" stroke="#7A2945" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <p class="mt-2 font-serif text-xl sm:text-2xl font-semibold tracking-[0.12em] text-burgundy">CŒUR LUCIDE</p>
+          <p class="mt-1 font-serif italic text-sm sm:text-base text-ink">Comprendre. Se retrouver. Avancer.</p>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-ink">
+            <button type="button" data-legal="contact" class="underline decoration-burgundy/40 underline-offset-4 hover:text-burgundy">Contact</button>
+            <span aria-hidden="true" class="text-burgundy/40">|</span>
+            <button type="button" data-legal="mentions" class="underline decoration-burgundy/40 underline-offset-4 hover:text-burgundy">Mentions légales</button>
+            <span aria-hidden="true" class="text-burgundy/40">|</span>
+            <button type="button" data-legal="confidentialite" class="underline decoration-burgundy/40 underline-offset-4 hover:text-burgundy">Confidentialité</button>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Sunset Quote -->
+        <div class="reveal lg:col-span-4 flex flex-col items-center text-center">
+          <blockquote class="rounded-3xl border border-cream/65 bg-[#FBF8F3]/75 backdrop-blur-md px-6 py-6 shadow-[0_18px_40px_-24px_rgba(122,41,69,0.28)]">
+            <p class="font-serif italic text-lg sm:text-xl leading-relaxed text-ink">
+              « Tu n’as pas besoin de tout comprendre aujourd’hui. Tu peux commencer par une question, une réflexion ou une petite décision. »
+            </p>
+            <footer class="mt-3 font-serif italic text-sm font-semibold text-burgundy">— Ousmane Bah</footer>
+            <svg aria-hidden="true" width="210" height="28" viewBox="0 0 210 28" fill="none" class="mx-auto mt-4 text-burgundy">
+              <path d="M6 16C28 16 42 6 60 14C74 20 84 18 93 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M204 16C182 16 168 6 150 14C136 20 126 18 117 13" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M105 23C105 23 96 17 96 11C96 8 98.3 6 101 6C102.9 6 104.3 7.1 105 8.5C105.7 7.1 107.1 6 109 6C111.7 6 114 8 114 11C114 17 105 23 105 23Z" stroke="currentColor" stroke-width="1.5" fill="#E8C9CD" fill-opacity="0.45"/>
+            </svg>
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-burgundy/20 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink/85">
+        <p>© 2026 Cœur Lucide · Ousmane Bah · Ebook PDF 66 pages</p>
+        <p>Comprendre · Reprendre ses repères · Avancer à son rythme</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- REUSABLE EDITORIAL MODAL -->
+  <div id="editorial-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-sm p-4">
+    <div class="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-beige bg-cream shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-beige px-6 py-4">
+        <h3 id="modal-title" class="font-serif text-xl font-semibold text-ink"></h3>
+        <button id="modal-close" type="button" aria-label="Fermer" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-burgundy text-cream">✕</button>
+      </div>
+      <div id="modal-body" class="overflow-y-auto p-6 text-sm leading-relaxed text-cocoa"></div>
+    </div>
+  </div>
+
+  <!-- Official Chariow Payment Widget -->
+  <script src="https://js.chariowcdn.com/v1/widget.min.js" defer></script>
+
+  <!-- PDF.js CDN & Complete Interactive Logic -->
+  <script type="module">
+    import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+
+    const OFFICIAL_PDF_URL = '/assets/aistudio/Ce_n__tait_pas_de_l_amour_mais_du_contr_le.officiel_23d546ab.pdf';
+
+    // Scroll Progress & Reveal Observer
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progressEl.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+    }, { passive: true });
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+    // 3D Book Pointer Tilt
+    const bookWrap = document.getElementById('book-3d-wrap');
+    const bookBody = document.getElementById('book-3d-body');
+    bookWrap.addEventListener('mousemove', (e) => {
+      const rect = bookWrap.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -16;
+      bookBody.style.animation = 'none';
+      bookBody.style.transform = `rotateY(${nx - 10}deg) rotateX(${ny + 3}deg)`;
+    });
+    bookWrap.addEventListener('mouseleave', () => {
+      bookBody.style.transform = '';
+      bookBody.style.animation = '';
+    });
+
+    // Authentic Guide Data
+    const SITUATIONS = [
+      { id: 'jugement', title: 'Douter de son propre jugement', desc: 'Se demander sans cesse « est-ce que j’exagère ? », ou perdre de vue ce que l’on ressentait avant.', ref: 'Chapitres 1 & 8' },
+      { id: 'culpabilite', title: 'Se sentir coupable de poser des limites', desc: 'Anticiper la réaction ou le silence de l’autre au point de modifier ses propres décisions.', ref: 'Chapitres 1 & 6' },
+      { id: 'repenser', title: 'Repenser sans cesse à certaines situations', desc: 'Rejouer des scènes contradictoires et chercher un fil clair entre les faits et la confusion.', ref: 'Chapitres 2 & 3' },
+      { id: 'confiance', title: 'Avoir du mal à retrouver confiance en soi', desc: 'Avoir mis de côté ses amitiés, son repos ou ses goûts, et ne plus savoir par où recommencer.', ref: 'Chapitres 4 & 10' }
+    ];
+
+    let activeSituation = 'jugement';
+    const sitContainer = document.getElementById('situations-list');
+    function renderSituations() {
+      sitContainer.innerHTML = SITUATIONS.map((s) => {
+        const open = s.id === activeSituation;
+        return `
+          <div>
+            <button type="button" data-sit="${s.id}" class="flex w-full items-start gap-2.5 text-left rounded-xl px-2 py-1.5 hover:bg-cream/65 transition-colors">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream text-[11px]">✓</span>
+              <span class="text-sm font-medium text-ink">${s.title}</span>
+            </button>
+            ${open ? `<p class="pl-9 pr-2 pt-1 pb-2 text-xs leading-relaxed text-cocoa">${s.desc} <strong class="text-burgundy">(${s.ref})</strong></p>` : ''}
+          </div>
+        `;
+      }).join('');
+      sitContainer.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          activeSituation = activeSituation === b.dataset.sit ? null : b.dataset.sit;
+          renderSituations();
+        });
+      });
+    }
+    renderSituations();
+
+    const STEPS = [
+      { id: 'comprendre', num: '01', icon: '🔍', label: 'Comprendre', sub: 'Des faits avant des étiquettes', ch: 'Chapitres 1 à 4 (p. 4 à 12)', desc: 'Observer les schémas concrets sans poser de diagnostic et identifier ce qui a été mis de côté.' },
+      { id: 'distance', num: '02', icon: '🪷', label: 'Prendre de la distance', sub: 'Choisir ce qui te protège', ch: 'Chapitres 5 à 7 (p. 13 à 19)', desc: 'Explorer la démarche facultative de 21 jours et formuler des limites courtes sans devoir convaincre.' },
+      { id: 'reconstruire', num: '03', icon: '🌱', label: 'Reconstruire', sub: 'De petites décisions qui te ressemblent', ch: 'Chapitres 8 à 10 (p. 20 à 26)', desc: 'Réapprendre à croire ton discernement et réinvestir à ton rythme des liens sûrs et des projets.' },
+      { id: 'proteger', num: '04', icon: '🛡️', label: 'Se protéger', sub: 'Des repères, pas une armure', ch: 'Chapitres 11 à 12 & Bonus (p. 27 à 33)', desc: 'Reconnaître les signes de respect et poser un engagement souple envers soi-même.' }
+    ];
+    let activeStepId = 'comprendre';
+    const medallionsEl = document.getElementById('steps-medallions');
+    const stepDetailEl = document.getElementById('step-detail-box');
+
+    function renderSteps() {
+      medallionsEl.innerHTML = STEPS.map((st, idx) => {
+        const active = st.id === activeStepId;
+        const arrow = idx < STEPS.length - 1 ? `<span class="hidden sm:flex items-center pt-5 text-burgundy text-lg px-1" aria-hidden="true">↷</span>` : '';
+        return `
+          <button type="button" data-step="${st.id}" class="flex flex-col items-center text-center w-[124px] sm:w-auto sm:flex-1 rounded-2xl p-1.5">
+            <span class="${active ? 'step-medallion-active bg-gradient-to-br from-[#7A2945] to-[#5E1E34] border-blush' : 'bg-burgundy/90 border-transparent'} flex h-16 w-16 items-center justify-center rounded-full border-2 text-2xl text-cream transition-transform hover:-translate-y-1">${st.icon}</span>
+            <span class="mt-2 font-serif text-sm font-semibold leading-tight ${active ? 'text-burgundy' : 'text-ink'}">${st.label}</span>
+          </button>
+          ${arrow}
+        `;
+      }).join('');
+
+      const active = STEPS.find((s) => s.id === activeStepId);
+      stepDetailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-semibold tracking-wider text-burgundy uppercase">Étape ${active.num} · ${active.sub}</p>
+          <span class="text-[11px] font-medium text-cocoa">${active.ch}</span>
+        </div>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-cocoa">${active.desc}</p>
+      `;
+
+      medallionsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => { activeStepId = btn.dataset.step; renderSteps(); });
+      });
+    }
+    renderSteps();
+
+    // 5-Page Fanned Real PDF Spread
+    const PREVIEW_PAGES = [
+      { page: 1, label: 'Couverture' },
+      { page: 2, label: 'Avant de commencer' },
+      { page: 4, label: '01 · Comprendre' },
+      { page: 5, label: 'Chapitre 1' },
+      { page: 14, label: 'Démarche 21 jours' },
+      { page: 16, label: 'Poser une limite' },
+      { page: 32, label: 'Bonus & Formulations' },
+      { page: 35, label: 'Journal · Jour 01' }
+    ];
+    let activeFanIdx = 2;
+    let pdfDoc = null;
+    const pageCache = {};
+
+    async function loadPdfDocument(srcOrData) {
+      pdfDoc = await pdfjsLib.getDocument(srcOrData).promise;
+      // Render real cover for Hero 3D Book
+      try {
+        const p1 = await pdfDoc.getPage(1);
+        const vp = p1.getViewport({ scale: 1.6 });
+        const c = document.createElement('canvas');
+        c.width = vp.width; c.height = vp.height;
+        await p1.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        const heroImg = document.getElementById('hero-book-cover-img');
+        heroImg.src = c.toDataURL('image/jpeg', 0.92);
+        heroImg.classList.remove('hidden');
+        document.getElementById('hero-book-cover-fallback').classList.add('hidden');
+      } catch {}
+      renderFannedSpread();
+    }
+
+    async function getPageImage(pageNumber, scale = 1.35) {
+      const key = pageNumber + '@' + scale;
+      if (pageCache[key]) return pageCache[key];
+      if (!pdfDoc) return null;
+      const page = await pdfDoc.getPage(Math.min(pageNumber, pdfDoc.numPages));
+      const vp = page.getViewport({ scale });
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      pageCache[key] = c.toDataURL('image/jpeg', 0.9);
+      return pageCache[key];
+    }
+
+    const fannedStage = document.getElementById('fanned-stage');
+    const fanDots = document.getElementById('fan-dots');
+    const previewSub = document.getElementById('preview-subtitle');
+
+    async function renderFannedSpread() {
+      const current = PREVIEW_PAGES[activeFanIdx];
+      previewSub.innerHTML = `Découvrez de véritables extraits · <strong class="text-burgundy">${current.label} (p.${current.page})</strong>`;
+
+      const offsets = [-2, -1, 0, 1, 2];
+      const cardsHtml = await Promise.all(offsets.map(async (offset) => {
+        const idx = (activeFanIdx + offset + PREVIEW_PAGES.length) % PREVIEW_PAGES.length;
+        const item = PREVIEW_PAGES[idx];
+        const isCenter = offset === 0;
+        const tx = offset * 42;
+        const ty = Math.abs(offset) * 7;
+        const rot = offset * 6;
+        const z = 20 - Math.abs(offset) * 3;
+        const sc = isCenter ? 1.06 : 1 - Math.abs(offset) * 0.06;
+        const imgUrl = await getPageImage(item.page, 1.3);
+
+        return `
+          <button type="button" data-fan-idx="${idx}" data-center="${isCenter}" style="transform: translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${sc}); z-index: ${z};"
+            class="absolute w-[112px] sm:w-[124px] aspect-[9/15.5] overflow-hidden rounded-lg border bg-[#FAF6EF] transition-all duration-300 ${isCenter ? 'border-burgundy/55 shadow-xl ring-2 ring-burgundy/20' : 'border-beige shadow-md'}">
+            ${imgUrl ? `<img src="${imgUrl}" alt="Page ${item.page}" class="h-full w-full object-cover" />` : `<div class="p-2.5 text-left h-full flex flex-col justify-between bg-[#FBF8F3]"><span class="text-[8px] font-bold text-burgundy uppercase">Cœur Lucide</span><span class="font-serif text-[10px] font-semibold text-ink">${item.label}</span><span class="text-[8px] text-cocoa">p. ${item.page}</span></div>`}
+          </button>
+        `;
+      }));
+
+      fannedStage.innerHTML = cardsHtml.join('');
+      fannedStage.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (b.dataset.center === 'true') openZoomModal();
+          else { activeFanIdx = Number(b.dataset.fanIdx); renderFannedSpread(); }
+        });
+      });
+
+      fanDots.innerHTML = PREVIEW_PAGES.map((_, idx) =>
+        `<button type="button" data-dot="${idx}" class="h-2 rounded-full transition-all ${idx === activeFanIdx ? 'w-6 bg-burgundy' : 'w-2 bg-burgundy/25'}"></button>`
+      ).join('');
+      fanDots.querySelectorAll('button').forEach((d) => {
+        d.addEventListener('click', () => { activeFanIdx = Number(d.dataset.dot); renderFannedSpread(); });
+      });
+    }
+
+    document.getElementById('fan-prev').addEventListener('click', () => {
+      activeFanIdx = (activeFanIdx - 1 + PREVIEW_PAGES.length) % PREVIEW_PAGES.length;
+      renderFannedSpread();
+    });
+    document.getElementById('fan-next').addEventListener('click', () => {
+      activeFanIdx = (activeFanIdx + 1) % PREVIEW_PAGES.length;
+      renderFannedSpread();
+    });
+
+    // Try auto-loading official PDF; reveal manual file loader if opened standalone offline
+    loadPdfDocument({ url: OFFICIAL_PDF_URL }).catch(() => {
+      document.getElementById('manual-pdf-label').classList.remove('hidden');
+      renderFannedSpread();
+    });
+    document.getElementById('manual-pdf-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      await loadPdfDocument({ data: buf });
+    });
+
+    // FAQ Accordion
+    const FAQ_ITEMS = [
+      { id: 'format', q: 'Quel est le format du guide ?', a: 'Un ebook numérique PDF de haute lisibilité, pensé dès sa conception pour être lu confortablement sur téléphone, tablette ou ordinateur.' },
+      { id: 'pages', q: 'Combien de pages contient-il ?', a: '66 pages complètes : introduction sécurité, 12 chapitres en 4 étapes, exercices guidés, formulations de limites et journal de réflexion de 30 jours.' },
+      { id: 'reception', q: 'Comment recevoir le PDF après paiement ?', a: 'Dès validation sur Payhip ou Chariow, le lien de téléchargement du fichier PDF est disponible immédiatement et envoyé par e-mail.' },
+      { id: 'parcours', q: 'Le parcours de 21 jours est-il obligatoire ?', a: 'Non. La démarche de 21 jours est facultative et entièrement adaptable selon votre réalité et votre sécurité.' },
+      { id: 'pro', q: 'Ce guide remplace-t-il un accompagnement professionnel ?', a: 'Non. Il s’agit d’un guide d’information et de réflexion personnelle qui ne remplace jamais un avis médical, psychologique ou juridique.' }
+    ];
+    let openFaq = 'format';
+    const faqListEl = document.getElementById('faq-list');
+    function renderFaq() {
+      faqListEl.innerHTML = FAQ_ITEMS.map((f) => {
+        const isOpen = f.id === openFaq;
+        return `
+          <div class="rounded-2xl border ${isOpen ? 'border-burgundy/45 bg-[#FBF8F3]/95 shadow-md' : 'border-beige bg-[#FBF8F3]/85'}">
+            <button type="button" data-faq="${f.id}" class="flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left">
+              <span class="flex items-center gap-2.5 font-serif text-sm sm:text-[15px] font-semibold text-ink">
+                <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-burgundy/12 text-burgundy text-[11px]">✓</span>
+                ${f.q}
+              </span>
+              <span class="text-burgundy text-lg font-semibold">${isOpen ? '−' : '+'}</span>
+            </button>
+            ${isOpen ? `<div class="border-t border-beige/75 px-4 py-3 text-xs sm:text-sm leading-relaxed text-cocoa">${f.a}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      faqListEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => { openFaq = openFaq === b.dataset.faq ? null : b.dataset.faq; renderFaq(); });
+      });
+    }
+    renderFaq();
+
+    // Unified Editorial Modal (Zoom PDF, Chapters, Journal, Author, Legal)
+    const modal = document.getElementById('editorial-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.classList.remove('hidden');
+    }
+    function closeModal() { modal.classList.add('hidden'); }
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    async function openZoomModal() {
+      const item = PREVIEW_PAGES[activeFanIdx];
+      openModal(`Aperçu · ${item.label} (Page ${item.page})`, `<p class="text-center py-10">Chargement de la page…</p>`);
+      const hiImg = await getPageImage(item.page, 2.2);
+      modalBody.innerHTML = hiImg
+        ? `<img src="${hiImg}" alt="Page ${item.page}" class="mx-auto w-full max-w-[540px] rounded-xl border border-beige shadow-md" />`
+        : `<p class="text-center py-8 text-cocoa">Chargez le fichier PDF officiel via le bouton « Charger le PDF localement » pour afficher les pages en haute résolution.</p>`;
+    }
+    document.getElementById('open-zoom-btn').addEventListener('click', openZoomModal);
+
+    document.getElementById('open-chapters-btn').addEventListener('click', () => {
+      const chapters = [
+        '1. Quand l’attention devient une contrainte (p. 5)', '2. Un questionnaire de réflexion, pas un diagnostic (p. 7)',
+        '3. Pourquoi partir peut être difficile (p. 9)', '4. Ce que tu as peut-être mis de côté (p. 11)',
+        '5. Une démarche de 21 jours, adaptable (p. 14)', '6. Poser une limite sans devoir convaincre (p. 16)',
+        '7. Si l’autre personne revient (p. 18)', '8. Réapprendre à croire ton jugement (p. 21)',
+        '9. Retrouver un peu de clarté (p. 23)', '10. Réinvestir tes liens et tes projets (p. 25)',
+        '11. Reconnaître les comportements qui te dérangent (p. 28)', '12. Un engagement souple envers toi-même (p. 30)'
+      ];
+      openModal('Les 12 chapitres authentiques du guide', `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${chapters.map((c) => `<div class="rounded-xl border border-beige bg-[#FBF8F3] p-3 font-medium text-ink">${c}</div>`).join('')}</div>`);
+    });
+
+    document.getElementById('open-journal-btn').addEventListener('click', () => {
+      openModal('Journal de réflexion 30 jours — 4 phases', `
+        <div class="space-y-3">
+          <div class="rounded-2xl border border-beige bg-[#FBF8F3] p-4"><p class="text-xs font-semibold text-burgundy">Jours 01 à 07 · Comprendre</p><p class="font-serif text-base font-semibold text-ink mt-1">Quelle situation aimerais-tu comprendre avec plus de douceur ?</p></div>
+          <div class="rounded-2xl border border-beige bg-[#FBF8F3] p-4"><p class="text-xs font-semibold text-burgundy">Jours 08 à 15 · Prendre de la distance</p><p class="font-serif text-base font-semibold text-ink mt-1">Quelle limite serait possible et sûre pour toi ?</p></div>
+          <div class="rounded-2xl border border-beige bg-[#FBF8F3] p-4"><p class="text-xs font-semibold text-burgundy">Jours 16 à 25 · Reconstruire</p><p class="font-serif text-base font-semibold text-ink mt-1">Quelle petite décision as-tu prise pour toi ?</p></div>
+          <div class="rounded-2xl border border-beige bg-[#FBF8F3] p-4"><p class="text-xs font-semibold text-burgundy">Jours 26 à 30 · Se protéger</p><p class="font-serif text-base font-semibold text-ink mt-1">Quelle phrase aimerais-tu te rappeler quand tu doutes ?</p></div>
+        </div>
+      `);
+    });
+
+    document.getElementById('open-author-btn').addEventListener('click', () => {
+      openModal('À propos de l’auteur — Ousmane Bah', `
+        <div class="space-y-3">
+          <p>Ousmane Bah est auteur et créateur de contenu francophone. Avec la collection <strong class="text-ink">Cœur Lucide</strong>, il conçoit des guides de réflexion clairs et apaisants destinés à celles et ceux qui souhaitent mieux comprendre les dynamiques de contrôle.</p>
+          <blockquote class="rounded-2xl border border-beige bg-[#FBF8F3] p-4 font-serif italic text-ink">« Un fait observé, une limite comprise, une demande d’aide : parfois, c’est ainsi que la clarté commence. »</blockquote>
+        </div>
+      `);
+    });
+
+    document.querySelectorAll('[data-legal]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const type = b.dataset.legal;
+        if (type === 'contact') openModal('Contact — Cœur Lucide', '<p>Boutique Chariow : <strong class="text-burgundy">rfikcmwb.mychariow.shop</strong></p><p class="mt-2">Payhip : <a href="https://payhip.com/b/T49fj" target="_blank" class="text-burgundy underline">payhip.com/b/T49fj</a></p>');
+        if (type === 'mentions') openModal('Mentions légales', '<p><strong>Ousmane Bah — Cœur Lucide</strong>. Ouvrage numérique PDF de 66 pages à visée informative et réflexive.</p>');
+        if (type === 'confidentialite') openModal('Politique de confidentialité', '<p>Ce site ne collecte aucune donnée personnelle lors de la lecture des extraits. Les règlements sont traités par Payhip ou Chariow.</p>');
+      });
+    });
+  </script>
+</body>
+</html>
